@@ -1,0 +1,1194 @@
+/* ===== Variables & Base Styles ===== */
+:root {
+    --primary: #9B5DE5;
+    --primary-light: #C77DFF;
+    --primary-dark: #7B2CBF;
+    --secondary: #F15BB5;
+    --accent: #FEE440;
+    --dark: #0A0A0F;
+    --darker: #050508;
+    --light: #FFFFFF;
+    --gray: #8892B0;
+    --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --gradient-love: linear-gradient(135deg, #ff6b9d 0%, #c44bb9 50%, #9b5de5 100%);
+    --gradient-bg: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--darker);
+    color: var(--light);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ===== Particles Background ===== */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.particles::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-bg);
+}
+
+.particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 15s infinite ease-in-out;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.5;
+    }
+
+    90% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ===== Audio Toggle ===== */
+.audio-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: rgba(155, 93, 229, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(155, 93, 229, 0.5);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.audio-toggle:hover {
+    background: rgba(155, 93, 229, 0.5);
+    transform: scale(1.1);
+}
+
+/* ===== Container & Slides ===== */
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-snap-type: y mandatory;
+}
+
+.slide {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    scroll-snap-align: start;
+    padding: 40px 20px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.slide.active,
+.slide.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, rgba(155, 93, 229, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.content {
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* ===== Typography ===== */
+.title-main {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 12vw, 6rem);
+    font-weight: 700;
+    background: var(--gradient-love);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 60px rgba(155, 93, 229, 0.5);
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 20px rgba(155, 93, 229, 0.3));
+    }
+
+    to {
+        filter: drop-shadow(0 0 40px rgba(241, 91, 181, 0.5));
+    }
+}
+
+.subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gray);
+    margin-bottom: 2rem;
+}
+
+.date-range {
+    font-size: 1rem;
+    color: var(--primary-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.slide-emoji {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.slide-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, var(--light), var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.slide-subtitle {
+    font-size: 1.1rem;
+    color: var(--gray);
+    margin-bottom: 2rem;
+}
+
+/* ===== Floating Hearts ===== */
+.hearts-floating {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.hearts-floating span {
+    position: absolute;
+    font-size: 2rem;
+    animation: floatHeart 8s infinite;
+    opacity: 0.6;
+}
+
+.hearts-floating span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.hearts-floating span:nth-child(2) {
+    left: 30%;
+    animation-delay: 2s;
+}
+
+.hearts-floating span:nth-child(3) {
+    left: 50%;
+    animation-delay: 4s;
+}
+
+.hearts-floating span:nth-child(4) {
+    left: 70%;
+    animation-delay: 1s;
+}
+
+.hearts-floating span:nth-child(5) {
+    left: 90%;
+    animation-delay: 3s;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-100vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* ===== Scroll Indicator ===== */
+.scroll-indicator {
+    margin-top: 3rem;
+    animation: fadeInUp 2s ease forwards;
+    animation-delay: 1s;
+    opacity: 0;
+}
+
+.scroll-indicator span {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+}
+
+.scroll-arrow {
+    font-size: 1.5rem;
+    animation: scrollBounce 2s infinite;
+}
+
+@keyframes scrollBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+    }
+}
+
+/* ===== Section 1: La Vibe ===== */
+.vibe-words {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+}
+
+.vibe-word {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    font-weight: 600;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    background: linear-gradient(135deg, rgba(155, 93, 229, 0.2), rgba(241, 91, 181, 0.2));
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+    animation: fadeInScale 0.8s ease forwards;
+    animation-delay: var(--delay);
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.vibe-word::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50px;
+    background: var(--gradient-love);
+    z-index: -1;
+    opacity: 0.5;
+}
+
+@keyframes fadeInScale {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.vibe-description {
+    font-size: 1rem;
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== Section 2: El Charlatán ===== */
+.stats-container {
+    margin-top: 2rem;
+}
+
+.total-messages {
+    margin-bottom: 2rem;
+}
+
+.big-number {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 12vw, 5rem);
+    font-weight: 700;
+    background: var(--gradient-love);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+}
+
+.label {
+    font-size: 1.2rem;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.comparison {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.person {
+    text-align: left;
+    position: relative;
+}
+
+.person-name {
+    font-weight: 600;
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.bar-container {
+    width: 100%;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.bar {
+    height: 100%;
+    width: 0;
+    border-radius: 15px;
+    transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tomas .bar {
+    background: var(--gradient-1);
+}
+
+.sofi .bar {
+    background: var(--gradient-2);
+}
+
+.slide.visible .bar {
+    width: var(--percentage);
+}
+
+.person-stats {
+    font-size: 0.9rem;
+    color: var(--gray);
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.crown {
+    position: absolute;
+    top: -10px;
+    right: 0;
+    font-size: 1.5rem;
+    animation: crownBounce 1s ease-in-out infinite;
+}
+
+@keyframes crownBounce {
+
+    0%,
+    100% {
+        transform: rotate(-10deg);
+    }
+
+    50% {
+        transform: rotate(10deg);
+    }
+}
+
+/* ===== Section 3: Horas de Amor ===== */
+.peak-hour {
+    margin: 1.5rem 0 0.5rem;
+}
+
+.clock {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(155, 93, 229, 0.3), rgba(241, 91, 181, 0.3));
+    border: 3px solid var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    box-shadow: 0 0 30px rgba(155, 93, 229, 0.4);
+}
+
+.time {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.hour-description {
+    font-size: 1rem;
+    color: var(--gray);
+    max-width: 400px;
+    margin: 0 auto 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.hour-chart {
+    margin-top: 1rem;
+}
+
+.chart-bars {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    height: 120px;
+}
+
+.chart-bar {
+    width: 40px;
+    height: 0;
+    background: linear-gradient(180deg, var(--primary-light), var(--primary-dark));
+    border-radius: 5px 5px 0 0;
+    transition: height 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.chart-bar::after {
+    content: attr(data-hour);
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    color: var(--gray);
+}
+
+.chart-bar.highlight {
+    background: var(--gradient-love);
+    box-shadow: 0 0 20px rgba(241, 91, 181, 0.5);
+}
+
+.slide.visible .chart-bar {
+    height: calc(var(--height) * 1.2);
+}
+
+/* ===== Section 4: Emojis ===== */
+.emoji-showcase {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+}
+
+.emoji-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    position: relative;
+    transition: var(--transition);
+}
+
+.emoji-item:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.emoji-item .emoji {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+}
+
+.emoji-item .emoji-count {
+    font-size: 0.9rem;
+    color: var(--gray);
+}
+
+.emoji-item .medal {
+    position: absolute;
+    top: -15px;
+    right: -10px;
+    font-size: 2rem;
+}
+
+.emoji-item.gold {
+    border: 2px solid #FFD700;
+}
+
+.emoji-item.silver {
+    border: 2px solid #C0C0C0;
+}
+
+.emoji-item.bronze {
+    border: 2px solid #CD7F32;
+}
+
+.emoji-note {
+    font-size: 1rem;
+    color: var(--gray);
+    font-style: italic;
+}
+
+/* ===== Section 5: Palabras Clave ===== */
+.word-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.word {
+    padding: 0.5rem 1.2rem;
+    border-radius: 30px;
+    background: linear-gradient(135deg, rgba(155, 93, 229, 0.2), rgba(241, 91, 181, 0.2));
+    color: var(--light);
+    animation: fadeInScale 0.8s ease forwards;
+    animation-delay: var(--delay);
+    opacity: 0;
+    cursor: default;
+    transition: var(--transition);
+}
+
+.word:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(155, 93, 229, 0.4);
+}
+
+.word.size-1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient-love);
+}
+
+.word.size-2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.word.size-3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.word.size-4 {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.word.size-5 {
+    font-size: 1rem;
+}
+
+.word.size-6 {
+    font-size: 0.9rem;
+}
+
+.love-counter {
+    margin-top: 2rem;
+}
+
+.love-counter p {
+    font-size: 1.2rem;
+    color: var(--gray);
+}
+
+.love-number {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 10vw, 5rem);
+    font-weight: 700;
+    background: var(--gradient-love);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+}
+
+/* ===== Section 6: Momento Dulce ===== */
+.romantic-message {
+    margin: 2rem 0;
+}
+
+.message-bubble {
+    background: linear-gradient(135deg, rgba(155, 93, 229, 0.2), rgba(241, 91, 181, 0.1));
+    border-left: 4px solid var(--secondary);
+    padding: 2rem;
+    border-radius: 0 20px 20px 0;
+    text-align: left;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.message-bubble::before {
+    content: '"';
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    font-family: var(--font-display);
+    font-size: 4rem;
+    color: var(--primary-light);
+    opacity: 0.3;
+}
+
+.quote {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.author {
+    font-size: 0.9rem;
+    color: var(--primary-light);
+}
+
+.hearts-burst {
+    font-size: 2rem;
+    margin-top: 1rem;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ===== Section 7: Las Peleas ===== */
+.fight-stats {
+    margin: 2rem 0;
+}
+
+.fight-circle {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    margin: 0 auto;
+}
+
+.fight-circle svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.fight-circle circle {
+    fill: none;
+    stroke-width: 8;
+}
+
+.fight-circle .bg {
+    stroke: rgba(255, 255, 255, 0.1);
+}
+
+.fight-circle .progress {
+    stroke: url(#fightGradient);
+    stroke: var(--secondary);
+    stroke-dasharray: 283;
+    stroke-dashoffset: calc(283 - (283 * var(--percentage)) / 100);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 2s ease;
+}
+
+.fight-percent {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.fight-label {
+    font-size: 1rem;
+    color: var(--gray);
+    margin-top: 1rem;
+}
+
+.resolution {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.resolution h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-light);
+}
+
+.resolution p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--gray);
+}
+
+/* ===== Section 8: Días Juntos ===== */
+.days-counter {
+    margin: 2rem 0;
+}
+
+.days-number {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 15vw, 8rem);
+    font-weight: 700;
+    background: var(--gradient-love);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    line-height: 1;
+}
+
+.days-label {
+    font-size: 2rem;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+.days-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin: 2rem 0;
+}
+
+.breakdown-item {
+    text-align: center;
+}
+
+.breakdown-number {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    display: block;
+    color: var(--primary-light);
+}
+
+.breakdown-label {
+    font-size: 0.9rem;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.days-quote {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--gray);
+}
+
+/* ===== Section 9: Probabilidad ===== */
+.probability {
+    margin: 2rem 0;
+}
+
+.probability-ring {
+    width: 250px;
+    height: 250px;
+    position: relative;
+    margin: 0 auto;
+}
+
+.probability-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.probability-ring circle {
+    fill: none;
+    stroke-width: 10;
+}
+
+.probability-ring .bg {
+    stroke: rgba(255, 255, 255, 0.1);
+}
+
+.probability-ring .progress-glow {
+    stroke: url(#loveGradient);
+    stroke: var(--primary-light);
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 3s ease;
+    filter: drop-shadow(0 0 15px var(--primary-light));
+}
+
+.slide.visible .probability-ring .progress-glow {
+    stroke-dashoffset: calc(283 - (283 * var(--percentage)) / 100);
+}
+
+.probability-percent {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: var(--gradient-love);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.probability-text {
+    font-size: 1rem;
+    color: var(--gray);
+    max-width: 400px;
+    margin: 1rem auto 0;
+    line-height: 1.7;
+}
+
+/* ===== Section 10: Final ===== */
+.slide.final {
+    background: radial-gradient(ellipse at center, rgba(155, 93, 229, 0.2) 0%, transparent 70%);
+}
+
+.final-hearts {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    animation: pulse 2s infinite;
+}
+
+.final-message {
+    text-align: left;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(155, 93, 229, 0.1), rgba(241, 91, 181, 0.05));
+    border-radius: 20px;
+    border: 1px solid rgba(155, 93, 229, 0.3);
+}
+
+.final-message p {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.final-message strong {
+    color: var(--primary-light);
+}
+
+.final-message em {
+    color: var(--secondary);
+    font-style: normal;
+}
+
+.signature {
+    font-family: var(--font-display);
+    font-size: 1.8rem !important;
+    font-weight: 600;
+    text-align: center;
+    background: var(--gradient-love);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-top: 2rem !important;
+}
+
+.from {
+    text-align: center;
+    font-style: italic;
+    color: var(--gray);
+}
+
+/* ===== Navigation ===== */
+.navigation {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-dots {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.nav-dot.active {
+    background: var(--primary-light);
+    transform: scale(1.3);
+    box-shadow: 0 0 10px var(--primary-light);
+}
+
+.nav-arrows {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(155, 93, 229, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(155, 93, 229, 0.5);
+    color: var(--light);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.nav-arrow:hover {
+    background: rgba(155, 93, 229, 0.5);
+    transform: scale(1.1);
+}
+
+.nav-arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ===== Confetti ===== */
+.confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 20px;
+    animation: confettiFall 5s linear forwards;
+    opacity: 0;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .slide {
+        padding: 60px 20px;
+    }
+
+    .vibe-words {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .emoji-showcase {
+        gap: 1rem;
+    }
+
+    .emoji-item {
+        padding: 1rem;
+    }
+
+    .emoji-item .emoji {
+        font-size: 2.5rem;
+    }
+
+    .chart-bars {
+        gap: 5px;
+    }
+
+    .chart-bar {
+        width: 30px;
+    }
+
+    .days-breakdown {
+        gap: 1.5rem;
+    }
+
+    .final-message {
+        padding: 1.5rem;
+    }
+
+    .final-message p {
+        font-size: 1rem;
+    }
+
+    .navigation {
+        bottom: 15px;
+    }
+
+    .nav-dots {
+        gap: 6px;
+    }
+
+    .nav-dot {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title-main {
+        font-size: 2.5rem;
+    }
+
+    .slide-title {
+        font-size: 1.8rem;
+    }
+
+    .big-number,
+    .love-number,
+    .days-number {
+        font-size: 3rem;
+    }
+
+    .clock {
+        width: 120px;
+        height: 120px;
+    }
+
+    .time {
+        font-size: 1.4rem;
+    }
+
+    .probability-ring,
+    .fight-circle {
+        width: 150px;
+        height: 150px;
+    }
+
+    .probability-percent {
+        font-size: 2.5rem;
+    }
+
+    .fight-percent {
+        font-size: 2rem;
+    }
+}

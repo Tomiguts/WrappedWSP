@@ -1,0 +1,13 @@
+# Chat data (private)
+_chat.txt
+chat_stats.json
+
+# Analysis script
+analyze_chat.py
+
+# Music file
+*.mp3
+
+# System files
+.DS_Store
+Thumbs.db

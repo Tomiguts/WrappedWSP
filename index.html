@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Wrapped 💜</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Particles background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Audio toggle -->
+    <button class="audio-toggle" id="audioToggle">
+        <span class="sound-on">🩷</span>
+        <span class="sound-off" style="display:none">😘</span>
+    </button>
+
+    <!-- Background Music - I Think by Tyler the Creator -->
+    <audio id="bgMusic" loop>
+        <source src="i_think.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Section 0: Welcome -->
+        <section class="slide active" data-slide="0">
+            <div class="content">
+                <div class="hearts-floating">
+                    <span>💜</span><span>💕</span><span>💗</span><span>💜</span><span>💕</span>
+                </div>
+                <h1 class="title-main">Nuestro Wrapped</h1>
+                <h2 class="subtitle">La historia de nosotros en datos</h2>
+                <p class="date-range">27 de octubre 2024 — 17 de enero 2026</p>
+                <div class="scroll-indicator">
+                    <span>Desliza para comenzar</span>
+                    <div class="scroll-arrow">↓</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: La Vibe -->
+        <section class="slide" data-slide="1">
+            <div class="content">
+                <span class="slide-emoji">✨</span>
+                <h2 class="slide-title">La Vibe</h2>
+                <p class="slide-subtitle">¿Cómo describiría nuestra dinámica?</p>
+                <div class="vibe-words">
+                    <span class="vibe-word" style="--delay: 0.2s">Intensa</span>
+                    <span class="vibe-word" style="--delay: 0.4s">Apasionada</span>
+                    <span class="vibe-word" style="--delay: 0.6s">Real</span>
+                </div>
+                <p class="vibe-description">en resumen como el romance de Aura maria y freddy pero con un final feliz.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: El Charlatán -->
+        <section class="slide" data-slide="2">
+            <div class="content">
+                <span class="slide-emoji">💬</span>
+                <h2 class="slide-title">El Desocupado</h2>
+                <p class="slide-subtitle">¿Quién habló más?</p>
+                <div class="stats-container">
+                    <div class="total-messages">
+                        <span class="big-number" data-count="276831">0</span>
+                        <span class="label">mensajes totales</span>
+                    </div>
+                    <div class="comparison">
+                        <div class="person tomas">
+                            <span class="person-name">Tomas</span>
+                            <div class="bar-container">
+                                <div class="bar" style="--percentage: 50.9%"></div>
+                            </div>
+                            <span class="person-stats">140,879 mensajes (50.9%)</span>
+                            <span class="crown">👑</span>
+                        </div>
+                        <div class="person sofi">
+                            <span class="person-name">Sofi💜</span>
+                            <div class="bar-container">
+                                <div class="bar" style="--percentage: 49.1%"></div>
+                            </div>
+                            <span class="person-stats">135,952 mensajes (49.1%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Horas de Amor -->
+        <section class="slide" data-slide="3">
+            <div class="content">
+                <span class="slide-emoji">🌙</span>
+                <h2 class="slide-title">Horas de Amor</h2>
+                <p class="slide-subtitle">¿Cuándo hablamos más?</p>
+                <div class="peak-hour">
+                    <div class="clock">
+                        <span class="time">9:00 PM</span>
+                    </div>
+                    <p class="hour-description">Las 9 de la noche es nuestra hora... Eso hasta que pusiern chepe en RCN.
+                    </p>
+                </div>
+                <div class="hour-chart">
+                    <div class="chart-bars">
+                        <div class="chart-bar" style="--height: 35%" data-hour="6PM"></div>
+                        <div class="chart-bar" style="--height: 50%" data-hour="7PM"></div>
+                        <div class="chart-bar" style="--height: 68%" data-hour="8PM"></div>
+                        <div class="chart-bar highlight" style="--height: 100%" data-hour="9PM"></div>
+                        <div class="chart-bar" style="--height: 95%" data-hour="10PM"></div>
+                        <div class="chart-bar" style="--height: 74%" data-hour="11PM"></div>
+                        <div class="chart-bar" style="--height: 36%" data-hour="12AM"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Emojis Insignia -->
+        <section class="slide" data-slide="4">
+            <div class="content">
+                <span class="slide-emoji">🎭</span>
+                <h2 class="slide-title">Emojis Insignia</h2>
+                <p class="slide-subtitle">Los emojis que definen nuestra conversación</p>
+                <div class="emoji-showcase">
+                    <div class="emoji-item gold">
+                        <span class="emoji">😭</span>
+                        <span class="emoji-count">412 veces</span>
+                        <span class="medal">🥇</span>
+                    </div>
+                    <div class="emoji-item silver">
+                        <span class="emoji">😔</span>
+                        <span class="emoji-count">387 veces</span>
+                        <span class="medal">🥈</span>
+                    </div>
+                    <div class="emoji-item bronze">
+                        <span class="emoji">👍</span>
+                        <span class="emoji-count">140 veces</span>
+                        <span class="medal">🥉</span>
+                    </div>
+                </div>
+                <p class="emoji-note">Literalmente los 3 moods de nuestros chats</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Palabras Clave -->
+        <section class="slide" data-slide="5">
+            <div class="content">
+                <span class="slide-emoji">💕</span>
+                <h2 class="slide-title">Palabras Clave</h2>
+                <p class="slide-subtitle">Las palabras que más repetimos</p>
+                <div class="word-cloud">
+                    <span class="word size-1" style="--delay: 0.1s">amor</span>
+                    <span class="word size-2" style="--delay: 0.2s">quiero</span>
+                    <span class="word size-3" style="--delay: 0.3s">amo</span>
+                    <span class="word size-4" style="--delay: 0.4s">vida</span>
+                    <span class="word size-4" style="--delay: 0.5s">linda</span>
+                    <span class="word size-5" style="--delay: 0.6s">hermosa</span>
+                    <span class="word size-5" style="--delay: 0.7s">lindo</span>
+                    <span class="word size-6" style="--delay: 0.8s">bonita</span>
+                    <span class="word size-6" style="--delay: 0.9s">corazón</span>
+                </div>
+                <div class="love-counter">
+                    <p>Dijimos <strong>"amor"</strong></p>
+                    <span class="love-number" data-count="8178">0</span>
+                    <p>veces</p>
+                    <p>toco inventarse otro apodo porque ush</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Momento Más Dulce -->
+        <section class="slide" data-slide="6">
+            <div class="content">
+                <span class="slide-emoji">💝</span>
+                <h2 class="slide-title">El Momento Más Dulce</h2>
+                <p class="slide-subtitle">Un mensaje que queda grabado en este pc tanto como en mi corazón</p>
+                <div class="romantic-message">
+                    <div class="message-bubble">
+                        <p class="quote">"Yo no puedo prometerte ser una persona perfecta, ni de la noche a la mañana
+                            convertirme en el mejor novio, pero sí puedo jurarte que te amo y que siempre pensaré en
+                            mejorar para no hacerte daño."</p>
+                        <span class="author">— Tomas, 16 de enero 2026</span>
+                    </div>
+                </div>
+                <div class="hearts-burst">💜💜💜</div>
+            </div>
+        </section>
+
+        <!-- Section 7: Las Peleas -->
+        <section class="slide" data-slide="7">
+            <div class="content">
+                <span class="slide-emoji">⚡</span>
+                <h2 class="slide-title">Las Peleas</h2>
+                <p class="slide-subtitle">Porque si todo fuera amor nos moririamos de aburrimiento</p>
+                <div class="fight-stats">
+                    <div class="fight-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="bg" cx="50" cy="50" r="45" />
+                            <circle class="progress" cx="50" cy="50" r="45" style="--percentage: 5.4" />
+                        </svg>
+                        <span class="fight-percent">5.4%</span>
+                    </div>
+                    <p class="fight-label">de mensajes en peleas</p>
+                </div>
+                <div class="resolution">
+                    <h3>¿Cómo las resolvemos?</h3>
+                    <p>Con comunicación, con disculpas sinceras, y recordando que nos amamos más de lo que nos enojamos.
+                        <br><strong>94.6%</strong> de nuestras conversaciones son de amor
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Días Juntos -->
+        <section class="slide" data-slide="8">
+            <div class="content">
+                <span class="slide-emoji">📅</span>
+                <h2 class="slide-title">Días Juntos</h2>
+                <p class="slide-subtitle">El tiempo que llevamos hablando sin parar</p>
+                <div class="days-counter">
+                    <span class="days-number" data-count="448">0</span>
+                    <span class="days-label">días</span>
+                </div>
+                <div class="days-breakdown">
+                    <div class="breakdown-item">
+                        <span class="breakdown-number">1</span>
+                        <span class="breakdown-label">año</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-number">2</span>
+                        <span class="breakdown-label">meses</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-number">21</span>
+                        <span class="breakdown-label">días</span>
+                    </div>
+                </div>
+                <p class="days-quote">Y cada día contigo me ha hecho quererte mas</p>
+            </div>
+        </section>
+
+        <!-- Section 9: Probabilidad -->
+        <section class="slide" data-slide="9">
+            <div class="content">
+                <span class="slide-emoji">💫</span>
+                <h2 class="slide-title">Probabilidad de Seguir Juntos</h2>
+                <p class="slide-subtitle">Según nuestros datos...</p>
+                <div class="probability">
+                    <div class="probability-ring">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="bg" cx="50" cy="50" r="45" />
+                            <circle class="progress-glow" cx="50" cy="50" r="45" style="--percentage: 100" />
+                        </svg>
+                        <span class="probability-percent">100%</span>
+                    </div>
+                </div>
+                <p class="probability-text">Cuando el amor es real, no hay estadística que lo mida. Solo lo sentimos</p>
+            </div>
+        </section>
+
+        <!-- Section 10: Final Message -->
+        <section class="slide final" data-slide="10">
+            <div class="content">
+                <div class="final-hearts">💜 💕 💗 💜 💕</div>
+                <div class="final-message">
+                    <p>El camino hasta este punto no ha sido fácil, pero ¿qué cosa buena en la vida es fácil realmente?
+                        Y a pesar de toda la turbulencia que haya habido en nuestro camino, <strong>Sofi</strong>, estoy
+                        decidido a que mi futuro sea contigo, porque tu amor es el motor que hace circular la sangre en
+                        mi cuerpo y me hace sentir abrazado del sentimiento más bello: del amor.</p>
+
+                    <p>Porque me motivas a ser mejor hombre, mejor profesional, mejor amigo, mejor novio y mejor
+                        persona. Para merecer levantarme un día más y poder decirte <em>'amor'</em>, un nombre que
+                        aunque apropiado no mide ni en un 1% todo lo que te amo.</p>
+
+                    <p>Si ves este mensaje es porque dijiste que sí, entonces te quiero asegurar que nuestro futuro va a
+                        ser tan brillante como los anillos que tienes ahora mismo puestos.</p>
+
+                    <p class="signature">Te amo, Sofi. 💜</p>
+                    <p class="from">— Tomas</p>
+                </div>
+                <div class="confetti" id="confetti"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <div class="nav-dots" id="navDots"></div>
+        <div class="nav-arrows">
+            <button class="nav-arrow prev" id="prevBtn">←</button>
+            <button class="nav-arrow next" id="nextBtn">→</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
